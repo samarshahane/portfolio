@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Light mode (default) — warm paper, deep ink, vermilion sun */
+:root,
+html.light {
+  --bg: #f5f4f0;
+  --surface: #ebe9e3;
+  --ink: #0c0c0c;
+  --fg: #0c0c0c;
+  --muted: #57554f;
+  --line: rgba(12, 12, 12, 0.2);
+  --line-strong: #0c0c0c;
+  --accent: #d52b1e;
+  --on-accent: #ffffff;
+  --gold: #8a6a1c;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark mode — charcoal canvas, paper ink, crisp vermilion */
+html.dark {
+  --bg: #0e0e0d;
+  --surface: #181816;
+  --ink: #050505;
+  --fg: #f1efea;
+  --muted: #a3a098;
+  --line: rgba(241, 239, 234, 0.22);
+  --line-strong: #f1efea;
+  --accent: #e0372a;
+  --on-accent: #ffffff;
+  --gold: #c9a54a;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+    background-color: var(--bg);
+    color: var(--fg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    font-feature-settings: "ss01";
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display), "Arial Black", sans-serif;
+  }
+
+  pre,
+  code {
+    font-family: var(--font-mono), ui-monospace, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* Editorial typography helpers */
+.display {
+  font-family: var(--font-display), "Arial Black", sans-serif;
+  font-weight: 860;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.display-tight {
+  font-family: var(--font-display), "Arial Black", sans-serif;
+  font-weight: 820;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.caps {
+  font-family: var(--font-display), "Arial Black", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.data {
+  font-family: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.measure {
+  max-width: 66ch;
+}
+
+/* Container and vertical section rhythm */
+.page-shell {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 4vw, 48px);
+  padding-right: clamp(16px, 4vw, 48px);
+}
+
+.section-pad {
+  padding-top: clamp(80px, 10vw, 152px);
+  padding-bottom: clamp(80px, 10vw, 152px);
+}
+
+/* Animated bottom underline rule */
+.link-rule {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+.link-rule::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background-color: var(--accent);
+  transition: width 0.35s var(--ease-out-expo);
+}
+
+.link-rule:hover::after,
+.link-rule[aria-current="true"]::after,
+.link-rule:focus-visible::after {
+  width: 100%;
+}
+
+/* Sharp 0px buttons matching Sharujan editorial craft */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 0px;
+  font-family: var(--font-display), "Arial Black", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition:
+    transform 0.25s var(--ease-out-expo),
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.btn svg {
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:hover .arrow-down {
+  transform: translateY(3px);
+}
+
+.btn:hover .arrow-up {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-sun {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--accent);
+}
+
+.btn-sun:hover {
+  background-color: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.btn-line {
+  background-color: transparent;
+  color: var(--fg);
+  border: 2px solid var(--line-strong);
+}
+
+.btn-line:hover {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+.btn-paper {
+  background-color: #ffffff;
+  color: #0c0c0c;
+  border: 2px solid #ffffff;
+}
+
+.btn-paper:hover {
+  background-color: #0c0c0c;
+  border-color: #0c0c0c;
+  color: #ffffff;
+}
+
+.btn-ink {
+  background-color: #0c0c0c;
+  color: #f5f4f0;
+  border: 2px solid #0c0c0c;
+}
+
+.btn-ink:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #0c0c0c;
+}
+
+/* Marquee pause on hover */
+.marquee-track:hover .marquee-inner {
+  animation-play-state: paused;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Reduced motion & manual motion override */
+html[data-motion="off"],
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]),
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
