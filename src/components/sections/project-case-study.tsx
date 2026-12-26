@@ -7,6 +7,7 @@ import { useTheme } from "next-themes";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Moon, Sun } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { ProjectCover } from "@/components/ui/project-cover";
+import { ProjectVideo } from "@/components/ui/project-video";
 import { SunSeal } from "@/components/ui/sun-seal";
 import { Footer } from "@/components/layout/footer";
 
@@ -249,7 +250,13 @@ export function ProjectCaseStudy({ project, nextProject }: Props) {
           {/* Hero media well */}
           <figure className="my-12 border border-line-strong bg-ink overflow-hidden">
             <div className="relative aspect-[16/10] w-full overflow-hidden">
-              {project.heroImage ? (
+              {project.videoSrc ? (
+                <ProjectVideo
+                  src={project.videoSrc}
+                  poster={project.videoPoster ?? project.heroImage}
+                  alt={project.title}
+                />
+              ) : project.heroImage ? (
                 <Image
                   src={project.heroImage}
                   alt={project.heroImageCaption ?? project.title}
@@ -274,6 +281,31 @@ export function ProjectCaseStudy({ project, nextProject }: Props) {
               </figcaption>
             )}
           </figure>
+
+          {/* Optional extra gallery screenshots (e.g., DumpWatch complaint workflow) */}
+          {project.secondaryImages && project.secondaryImages.length > 0 && (
+            <div className="grid grid-cols-1 gap-6 mb-12">
+              {project.secondaryImages.map((img) => (
+                <figure
+                  key={img.src}
+                  className="border border-line-strong bg-ink overflow-hidden"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 1440px) 100vw, 1344px"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="px-5 py-3 bg-bg border-t border-line data text-muted">
+                    {img.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
 
           {/* Sticky Table of Contents + Documentation body */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pt-8">

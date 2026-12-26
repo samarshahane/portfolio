@@ -143,7 +143,7 @@ export function Experience() {
                             type="button"
                             onClick={() => setLightboxImg(photo)}
                             aria-label={`Expand photo: ${photo.caption}`}
-                            className="cursor-can-hover relative block aspect-[16/10] w-full overflow-hidden border border-line-strong bg-ink text-left"
+                            className="relative block aspect-[16/10] w-full overflow-hidden border border-line-strong bg-ink text-left cursor-pointer"
                           >
                             <Image
                               src={photo.src}
@@ -152,7 +152,7 @@ export function Experience() {
                               sizes="(max-width: 640px) 100vw, 35vw"
                               className="object-cover object-top transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
                             />
-                            <span className="absolute bottom-2 right-2 w-8 h-8 bg-ink/80 text-white inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span className="absolute bottom-2 right-2 w-8 h-8 bg-ink/85 text-white inline-flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                               <Maximize2 className="w-3.5 h-3.5" />
                             </span>
                           </button>

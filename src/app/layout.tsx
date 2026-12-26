@@ -54,9 +54,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/images/samar-portrait.webp",
-        width: 1080,
-        height: 732,
+        url: "/images/og-portrait.jpg",
+        width: 1200,
+        height: 630,
         alt: "Samar M. Shahane",
       },
     ],
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "Samar M. Shahane — AI Product Engineer",
     description:
       "Portfolio spanning Product Management, AI Engineering, ML, and Data Science.",
-    images: ["/images/samar-portrait.webp"],
+    images: ["/images/og-portrait.jpg"],
   },
 };
 

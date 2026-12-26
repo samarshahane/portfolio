@@ -11,6 +11,7 @@ import {
 } from "@/data/projects";
 import { SunSeal } from "@/components/ui/sun-seal";
 import { ProjectCover } from "@/components/ui/project-cover";
+import { ProjectVideo } from "@/components/ui/project-video";
 import RevealAnimation, { BoxReveal } from "@/components/reveal-animations";
 
 const FILTER_TABS: ProjectCategory[] = [
@@ -95,7 +96,13 @@ export function Projects() {
                     className="block relative aspect-[16/10] w-full overflow-hidden border border-line-strong bg-ink group"
                     aria-label={`View ${project.title} case study`}
                   >
-                    {project.heroImage ? (
+                    {project.videoSrc ? (
+                      <ProjectVideo
+                        src={project.videoSrc}
+                        poster={project.videoPoster ?? project.heroImage}
+                        alt={project.title}
+                      />
+                    ) : project.heroImage ? (
                       <Image
                         src={project.heroImage}
                         alt={project.heroImageCaption ?? project.title}
@@ -235,20 +242,33 @@ export function Projects() {
               {MORE_EXPERIMENTS.map((exp) => (
                 <div
                   key={exp.title}
-                  className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="py-6 flex flex-col md:flex-row md:items-center justify-between gap-6"
                 >
-                  <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="display-tight text-[20px] md:text-[24px] text-fg">
-                        {exp.title}
-                      </h3>
-                      <span className="font-mono text-[11px] uppercase text-muted">
-                        {exp.category}
-                      </span>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                    {exp.image && (
+                      <div className="relative w-full sm:w-44 aspect-[16/10] shrink-0 border border-line-strong overflow-hidden bg-surface">
+                        <Image
+                          src={exp.image}
+                          alt={exp.title}
+                          fill
+                          sizes="176px"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="display-tight text-[20px] md:text-[24px] text-fg">
+                          {exp.title}
+                        </h3>
+                        <span className="font-mono text-[11px] uppercase text-muted">
+                          {exp.category}
+                        </span>
+                      </div>
+                      <p className="text-[14px] text-fg/80 max-w-[54ch]">
+                        {exp.description}
+                      </p>
                     </div>
-                    <p className="text-[14px] text-fg/80 max-w-[60ch]">
-                      {exp.description}
-                    </p>
                   </div>
                   <div className="flex flex-wrap gap-2.5 shrink-0">
                     <a

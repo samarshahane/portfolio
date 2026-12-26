@@ -254,11 +254,11 @@ function ElasticCursor() {
       gsap.to(pos, {
         x: e.clientX,
         y: e.clientY,
-        duration: 1.5,
-        ease: "elastic.out(1, 0.5)",
+        duration: 0.9,
+        ease: "elastic.out(1, 0.55)",
         onUpdate: () => {
-          vel.x = (e.clientX - pos.x) * 1.2;
-          vel.y = (e.clientY - pos.y) * 1.2;
+          vel.x = (e.clientX - pos.x) * 1.1;
+          vel.y = (e.clientY - pos.y) * 1.1;
         },
       });
 
@@ -384,7 +384,7 @@ function ElasticCursor() {
         id="jelly-id"
         aria-hidden="true"
         className={cn(
-          "jelly-blob fixed left-0 top-0 border-2 border-black dark:border-white pointer-events-none will-change-transform"
+          "jelly-blob fixed left-0 top-0 border-2 border-accent/80 bg-accent/[0.06] pointer-events-none will-change-transform"
         )}
         style={{
           width: CURSOR_DIAMETER,
@@ -393,18 +393,14 @@ function ElasticCursor() {
           boxSizing: "border-box",
           zIndex: 100,
           opacity: isLoading ? 1 : 0,
-          backdropFilter: "invert(100%)",
-          WebkitBackdropFilter: "invert(100%)",
         }}
       />
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="w-3 h-3 rounded-full fixed left-0 top-0 pointer-events-none will-change-transform"
+        className="w-2.5 h-2.5 rounded-full bg-accent fixed left-0 top-0 pointer-events-none will-change-transform"
         style={{
           opacity: 0,
-          backdropFilter: "invert(100%)",
-          WebkitBackdropFilter: "invert(100%)",
           zIndex: 101,
         }}
       />

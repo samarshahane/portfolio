@@ -78,21 +78,28 @@ export function About() {
             </RevealAnimation>
           </div>
 
-          {/* Portrait (cropped Photo 3, chestline) + Spec Table */}
+          {/* Cutout Portrait (chest-up, no hands, no box) + Spec Table */}
           <div className="lg:col-span-5 space-y-8">
             <RevealAnimation>
-              <figure className="border border-line-strong bg-surface overflow-hidden">
-                <div className="relative aspect-[3/2] w-full overflow-hidden">
-                  <Image
-                    src="/images/samar-portrait.webp"
-                    alt="Samar M. Shahane portrait"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-top"
-                    priority
+              <figure className="relative flex flex-col items-center">
+                <div className="relative w-full aspect-[16/10] flex items-end justify-center overflow-hidden border-b-2 border-line-strong">
+                  {/* Editorial vermilion sun circle sitting directly behind cutout */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute right-[10%] bottom-[8%] w-[52%] aspect-square rounded-full bg-accent z-0"
                   />
+                  <div className="relative z-10 w-[86%] h-full">
+                    <Image
+                      src="/images/samar-portrait-cutout.webp"
+                      alt="Samar M. Shahane portrait"
+                      fill
+                      sizes="(max-width: 1024px) 90vw, 38vw"
+                      className="object-contain object-bottom"
+                      priority
+                    />
+                  </div>
                 </div>
-                <figcaption className="px-4 py-3 border-t border-line flex items-center justify-between gap-2">
+                <figcaption className="w-full pt-3 flex items-center justify-between gap-2">
                   <span className="caps text-[10px] text-fg">
                     Samar M. Shahane
                   </span>

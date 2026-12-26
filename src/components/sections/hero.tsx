@@ -50,10 +50,10 @@ export function Hero() {
         </div>
 
         <BlurIn duration={0.85} delay={0.05}>
-          <h1 className="display text-[clamp(44px,11vw,148px)] leading-[0.86] text-fg max-w-[11ch]">
-            FRAME.
+          <h1 className="display text-[clamp(38px,9.4vw,136px)] leading-[0.88] text-fg">
+            SAMAR
             <br />
-            SHIP.
+            SHAHANE
           </h1>
         </BlurIn>
       </div>

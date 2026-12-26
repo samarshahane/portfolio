@@ -30,6 +30,9 @@ export interface ProjectItem {
   githubUrl?: string;
   heroImage?: string;
   heroImageCaption?: string;
+  videoSrc?: string;
+  videoPoster?: string;
+  secondaryImages?: { src: string; alt: string; caption: string }[];
   coverPattern: "orbit" | "grid" | "signal" | "nodes" | "chart" | "wave" | "bars" | "radar";
   eyebrow: string;
   meta: {
@@ -262,6 +265,9 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
       "Two-role Admin and Officer platform for RTO police streaming live hardware telemetry — MPU-6050 crash alerts with Mappls GPS, Bluetooth ignition-lock prototype, officer activity status, and ESP32-CAM footage with OCR number-plate extraction.",
     stack: ["ESP32", "Arduino", "Firebase", "Mappls GPS", "MPU-6050", "OCR"],
     githubUrl: "https://github.com/samarshahane/Helmet_NewUI/tree/master",
+    heroImage: "/images/project-rto-helmet.webp",
+    heroImageCaption:
+      "Concept editorial visual of the matte-black smart safety helmet prototype with side-mounted camera/telemetry module.",
     coverPattern: "signal",
     eyebrow: "Role-Based Hardware × Cloud",
     meta: {
@@ -370,6 +376,9 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
     stack: ["Figma", "User Flows", "Wireframing", "Admin CMS", "Product Design"],
     figmaUrl:
       "https://www.figma.com/design/sMDb3ecAQCSG6zoPRxLcGm/%22SIES-GST-Alumni-Portal---UI-UX---Admin-CMS%22SIES-GST-Alumni-Portal---UI-UX---Admin-CMS?node-id=0-1&p=f",
+    heroImage: "/images/project-alumni-portal.webp",
+    heroImageCaption:
+      "Editorial preview representing the SIES GST Alumni Directory, Event Calendar, and Admin portal flow.",
     coverPattern: "wave",
     eyebrow: "Institutional Product Design",
     meta: {
@@ -413,6 +422,9 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
     summary:
       "Multi-company analytics platform standardizing heterogeneous transactional datasets via configurable schema mapping, then applying ML for segmentation, churn prediction, CLV estimation, and revenue forecasting.",
     stack: ["Python", "scikit-learn", "Predictive Modeling", "BI Dashboards", "SQL"],
+    heroImage: "/images/project-customer-intel.webp",
+    heroImageCaption:
+      "Editorial preview of the Customer Intelligence & Business Growth KPI dashboard.",
     coverPattern: "chart",
     eyebrow: "Multi-Company ML & KPI Engine",
     meta: {
@@ -458,6 +470,17 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
     stack: ["Python", "NLP", "Streamlit", "Text Classification"],
     liveUrl: "https://illegaldumpingsystem.streamlit.app",
     githubUrl: "https://github.com/samarshahane/NLP_IllegalDumpingSystem",
+    heroImage: "/images/dumpwatch-landing.webp",
+    heroImageCaption:
+      "DumpWatch Municipal Intelligence — real production landing interface for illegal-dumping detection & triage.",
+    secondaryImages: [
+      {
+        src: "/images/dumpwatch-complaint.webp",
+        alt: "DumpWatch citizen waste-dumping complaint registration and computer-vision verification screen",
+        caption:
+          "Live complaint workflow with source feed, severity slider, photo evidence, and 99%-confidence vision verification.",
+      },
+    ],
     coverPattern: "bars",
     eyebrow: "Applied Civic NLP",
     meta: {
@@ -496,6 +519,7 @@ export const MORE_EXPERIMENTS = [
     category: "Computer Vision · Python",
     description:
       "Deployed web utility for extracting clean machine-readable text from uploaded document images.",
+    image: "/images/project-ocr.webp",
     liveUrl: "https://ocrtextextraction.vercel.app",
     githubUrl: "https://github.com/samarshahane/ocrtextextraction",
   },
