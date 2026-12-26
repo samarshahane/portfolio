@@ -49,7 +49,7 @@ export function Skills() {
             </p>
           </div>
           <SunSeal
-            label="SYS"
+            label="SKL"
             size="lg"
             variant="rise"
             parallaxOffset={24}
