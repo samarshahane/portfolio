@@ -2,7 +2,7 @@ export const SITE = {
   name: "SAMAR M. SHAHANE",
   wordmark: "SAMAR SHAHANE",
   shortRole: "AI PRODUCT ENGINEER · PM · ML · DATA SCIENCE · MUMBAI",
-  location: "Mumbai, India (Nerul)",
+  location: "Mumbai, India (Nahur East)",
   email: "samarshahane812@gmail.com",
   phoneDisplay: "+91 91672 98995",
   phoneHref: "tel:+919167298995",
@@ -39,7 +39,7 @@ export const SITE = {
     "Outside engineering, I have taught Mathematics and Physics one-on-one as a freelance tutor since Nov 2024. Deep academic fluency in mathematics sharpens my intuition for ML, optimization, and statistics — and teaching taught me the product superpower of finding exactly where someone is stuck before explaining anything.",
   ],
   aboutSpecs: [
-    { label: "Based", value: "Mumbai, India (Nerul)" },
+    { label: "Based", value: "Mumbai, India (Nahur East)" },
     {
       label: "Education",
       value: "B.E. AI & Data Science · SIES GST, Mumbai University (2023–2027)",

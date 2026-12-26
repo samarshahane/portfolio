@@ -41,7 +41,7 @@ export function Experience() {
             </p>
           </div>
           <SunSeal
-            label="LOG"
+            label="EXP"
             size="lg"
             variant="rise"
             parallaxOffset={24}
