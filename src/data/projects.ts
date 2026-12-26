@@ -65,9 +65,17 @@ export const PROJECTS: ProjectItem[] = [
       "AI decision-support pipeline combining Chandrayaan-2 remote-sensing data with NASA–IBM's Lunar Foundation Model to locate likely water-ice near the Moon's south pole, evaluate terrain hazards, select landing sites, and plan rover routes.",
     stack: ["AI", "Remote Sensing", "Path Planning", "Python", "Geospatial ML"],
     liveUrl: "https://laep-web-vert.vercel.app",
-    heroImage: "/images/avishkar-team.webp",
+    heroImage: "/images/project-laep.webp",
     heroImageCaption:
-      "Avishkar Research Convention 2026 team with SIES GST Principal (Samar far left).",
+      "LAEP live prototype interface — Chandrayaan-2 DFSAR, OHRC, TMC-2 & IIRS multi-sensor lunar south-pole explorer.",
+    secondaryImages: [
+      {
+        src: "/images/avishkar-team.webp",
+        alt: "Samar Shahane (far left) and LAEP team with SIES GST Principal after Avishkar Research Convention 2026",
+        caption:
+          "Avishkar Research Convention 2026 — University-Level Finalist & Consolation Prize team (Samar far left).",
+      },
+    ],
     coverPattern: "orbit",
     eyebrow: "Chandrayaan-2 × NASA–IBM LFM",
     meta: {
@@ -142,6 +150,9 @@ route = A_star(landing_site, target_deposit, cost=edge_cost)`,
     stack: ["Next.js", "TypeScript", "Gemini API", "Zod", "Vercel"],
     liveUrl: "https://docverify-tan.vercel.app/",
     githubUrl: "https://github.com/samarshahane/DocVerify",
+    heroImage: "/images/project-docverify.webp",
+    heroImageCaption:
+      "DocVerify live UI — PO vs. invoice upload, deterministic reconciliation summary, and line-item match audit.",
     coverPattern: "grid",
     eyebrow: "Source-Grounded LLM Verification",
     meta: {
@@ -212,6 +223,9 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
     summary:
       "Smart glasses combining an onboard ML obstacle-detection model on the camera feed with a voice-style AI assistant that answers contextual questions about detected surroundings in real time.",
     stack: ["Object Detection", "Computer Vision", "AI Assistant", "Python", "Hardware"],
+    heroImage: "/images/project-smart-sight.webp",
+    heroImageCaption:
+      "Smart Sight wearable glasses prototype housing the camera, onboard compute, and audio module.",
     coverPattern: "radar",
     eyebrow: "Assistive Computer Vision",
     meta: {
@@ -255,19 +269,19 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
   {
     index: "04",
     slug: "rto-smart-helmet",
-    title: "RTO Smart Helmet — IoT Safety Platform",
-    shortTitle: "RTO Smart Helmet",
+    title: "RTO Smart Helmet (E-SURAKSHA) — IoT Safety Platform",
+    shortTitle: "E-SURAKSHA",
     categoryLabel: "IoT · Computer Vision · Real-Time",
     filterGroups: ["IOT & FULL-STACK", "AI & LLM"],
     year: "2026",
     status: "Shipped UI & Hardware",
     summary:
-      "Two-role Admin and Officer platform for RTO police streaming live hardware telemetry — MPU-6050 crash alerts with Mappls GPS, Bluetooth ignition-lock prototype, officer activity status, and ESP32-CAM footage with OCR number-plate extraction.",
+      "E-SURAKSHA (by Neuron Misfits): two-role Admin and Officer platform for RTO police streaming live hardware telemetry — MPU-6050 crash alerts with Mappls GPS, Bluetooth ignition-lock prototype, officer activity status, and ESP32-CAM footage with OCR number-plate extraction.",
     stack: ["ESP32", "Arduino", "Firebase", "Mappls GPS", "MPU-6050", "OCR"],
     githubUrl: "https://github.com/samarshahane/Helmet_NewUI/tree/master",
     heroImage: "/images/project-rto-helmet.webp",
     heroImageCaption:
-      "Concept editorial visual of the matte-black smart safety helmet prototype with side-mounted camera/telemetry module.",
+      "E-SURAKSHA — Smart Helmet Initiative for Life Defense (camera & sensor telemetry prototype).",
     coverPattern: "signal",
     eyebrow: "Role-Based Hardware × Cloud",
     meta: {
@@ -322,6 +336,9 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
     stack: ["MongoDB", "Express.js", "React", "Node.js", "Twilio"],
     liveUrl: "https://krishisetu-4b5y.onrender.com/",
     githubUrl: "https://github.com/samarshahane/KRISHISETU",
+    heroImage: "/images/project-krishisetu.webp",
+    heroImageCaption:
+      "KrishiSetu live landing interface & PM-Kisan / welfare assistant preview.",
     coverPattern: "nodes",
     eyebrow: "Zero-Install Rural UX",
     meta: {
@@ -378,7 +395,7 @@ const totalMismatch = Math.abs(expectedGrand - invoice.grandTotal) > 0.01;`,
       "https://www.figma.com/design/sMDb3ecAQCSG6zoPRxLcGm/%22SIES-GST-Alumni-Portal---UI-UX---Admin-CMS%22SIES-GST-Alumni-Portal---UI-UX---Admin-CMS?node-id=0-1&p=f",
     heroImage: "/images/project-alumni-portal.webp",
     heroImageCaption:
-      "Editorial preview representing the SIES GST Alumni Directory, Event Calendar, and Admin portal flow.",
+      "Original Figma design canvas — Reconnect hub, Admin CMS slideshow add/edit/preview flows, and public landing page.",
     coverPattern: "wave",
     eyebrow: "Institutional Product Design",
     meta: {
